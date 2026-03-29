@@ -1,5 +1,6 @@
 {
   "name": "seo-agent-v3",
+  "description": "ИИ-агент для SEO: веб-клиент и интерфейс продукта",
   "private": true,
   "version": "0.0.0",
   "type": "module",

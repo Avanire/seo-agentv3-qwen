@@ -5,13 +5,13 @@ export function HomePage() {
   return (
     <div className={styles.root}>
       <header className={styles.header}>
-        <h1>seo-agent-v3</h1>
-        <p className={styles.lead}>React + TypeScript + Vite · FSD</p>
+        <h1>SEO Agent</h1>
+        <p className={styles.lead}>ИИ-агент для задач SEO · React · FSD · TDD</p>
       </header>
       <main className={styles.main}>
         <Counter />
         <p className={styles.hint}>
-          Правьте слои в <code>src/pages</code>, <code>src/features</code> и т.д.
+          Глобальная цель продукта — сценарии SEO и работа агента; стек и слои FSD — в <code>src/</code>.
         </p>
       </main>
     </div>
