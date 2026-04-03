@@ -4,9 +4,14 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "workspaces": [
+    "server"
+  ],
   "scripts": {
     "dev": "vite",
+    "dev:server": "yarn workspace server dev",
     "build": "tsc && vite build",
+    "build:server": "yarn workspace server build",
     "preview": "vite preview",
     "test": "vitest",
     "test:run": "vitest run"
