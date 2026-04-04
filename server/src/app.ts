@@ -17,7 +17,11 @@ export async function buildApp(env: Env) {
   app.get('/health', async () => ({ ok: true }))
 
   await app.register(chatRoutes, { gigachat })
-  await app.register(seoAgentJobsRoutes)
+  await app.register(seoAgentJobsRoutes, {
+    gigachat,
+    yandexApiKey: env.YANDEX_SEARCH_API_KEY,
+    yandexFolderId: env.YANDEX_FOLDER_ID,
+  })
 
   return app
 }

@@ -1,6 +1,9 @@
 import type { FastifyPluginAsync } from 'fastify'
 import { z } from 'zod'
+import type GigaChat from 'gigachat'
 import { createJob, getJob } from '../seo/jobStore.js'
+import { YandexSearchAdapter } from '../seo/searchAdapter.js'
+import { runPipeline } from '../seo/pipeline.js'
 
 const createJobSchema = z.object({
   targetUrl: z.string().url(),
@@ -8,7 +11,13 @@ const createJobSchema = z.object({
   keyword: z.string().min(1),
 })
 
-export const seoAgentJobsRoutes: FastifyPluginAsync = async (app) => {
+export interface SeoAgentDeps {
+  gigachat: GigaChat
+  yandexApiKey: string
+  yandexFolderId: string
+}
+
+export const seoAgentJobsRoutes: FastifyPluginAsync<SeoAgentDeps> = async (app, opts) => {
   app.post('/api/seo-agent/jobs', async (request, reply) => {
     const parsed = createJobSchema.safeParse(request.body)
     if (!parsed.success) {
@@ -19,8 +28,12 @@ export const seoAgentJobsRoutes: FastifyPluginAsync = async (app) => {
 
     const job = createJob(parsed.data)
 
-    // На этом шаге пайплайн ещё не реализован, job остаётся pending.
-    // В следующих задачах добавим воркер, который будет переводить job в running/done.
+    // Запускаем pipeline асинхронно (fire-and-forget)
+    const searchAdapter = new YandexSearchAdapter(opts.yandexApiKey, opts.yandexFolderId)
+    runPipeline(job.id, { searchAdapter, gigachat: opts.gigachat }).catch((err) => {
+      app.log.error({ err, jobId: job.id }, 'Pipeline error')
+    })
+
     return reply.code(201).send({ jobId: job.id })
   })
 
@@ -42,4 +55,3 @@ export const seoAgentJobsRoutes: FastifyPluginAsync = async (app) => {
     })
   })
 }
-

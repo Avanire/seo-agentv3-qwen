@@ -14,6 +14,8 @@ const envSchema = z.object({
     .enum(['GIGACHAT_API_PERS', 'GIGACHAT_API_B2B', 'GIGACHAT_API_CORP'])
     .default('GIGACHAT_API_PERS'),
   GIGACHAT_MODEL: z.string().default('GigaChat'),
+  YANDEX_SEARCH_API_KEY: z.string().default(''),
+  YANDEX_FOLDER_ID: z.string().default(''),
 })
 
 export type Env = z.infer<typeof envSchema>
